@@ -1,0 +1,102 @@
+/* Base */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Container Principal */
+.calculadora {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    width: 300px;
+}
+
+/* Visor */
+.visor {
+    width: 100%;
+    height: 60px;
+    background-color: #444;
+    color: white;
+    font-size: 2em;
+    text-align: right;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box; /* Garante que padding e borda sejam incluídos na largura */
+}
+
+/* Layout dos Botões usando Grid */
+.botoes {
+    display: grid;
+    /* Define 4 colunas de tamanho igual */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px;
+}
+
+/* Estilo Básico dos Botões */
+.botao {
+    padding: 20px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+/* Estilo Específico: Números e Ponto */
+.numero, .ponto, .zero {
+    background-color: #666;
+    color: white;
+}
+.numero:hover, .ponto:hover, .zero:hover {
+    background-color: #777;
+}
+
+/* Estilo Específico: Operadores */
+.operador {
+    background-color: #ff9500;
+    color: white;
+    font-weight: bold;
+}
+.operador:hover {
+    background-color: #e08b00;
+}
+
+/* Estilo Específico: Limpar (C) */
+.limpar {
+    background-color: #a6a6a6;
+    color: black;
+    /* Faz o botão 'C' ocupar 2 colunas */
+    grid-column: span 2; 
+}
+.limpar:hover {
+    background-color: #909090;
+}
+
+/* Estilo Específico: Igual (=) */
+.igual {
+    background-color: #007aff;
+    color: white;
+    font-weight: bold;
+    /* Faz o botão '=' ocupar as duas últimas linhas (o que não está sendo usado aqui, 
+       mas demonstra o poder do grid. Neste layout 4x4, ele deve ocupar o espaço 
+       disponível no final da linha) */
+    grid-row: span 2;
+    height: 100%;
+}
+.igual:hover {
+    background-color: #0066d9;
+}
+
+/* O zero vai ocupar 2 espaços na largura */
+.zero {
+    grid-column: span 2;
+}
